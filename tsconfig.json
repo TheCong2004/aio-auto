@@ -1,0 +1,54 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@gitroom/nestjs-libraries/services/make.is": ["./src/lib/postiz-helpers/services/make.is.ts"],
+      "@gitroom/nestjs-libraries/dtos/auth/*": ["./src/lib/postiz-helpers/dtos/auth/*"],
+      "@gitroom/nestjs-libraries/dtos/integrations/*": ["./src/lib/postiz-helpers/dtos/integrations/*"],
+      "@gitroom/nestjs-libraries/dtos/posts/*": ["./src/lib/postiz-helpers/dtos/posts/*"],
+      "@gitroom/nestjs-libraries/dtos/generator/*": ["./src/lib/postiz-helpers/dtos/generator/*"],
+      "@gitroom/nestjs-libraries/dtos/users/*": ["./src/lib/postiz-helpers/dtos/users/*"],
+      "@gitroom/nestjs-libraries/dtos/settings/*": ["./src/lib/postiz-helpers/dtos/settings/*"],
+      "@gitroom/nestjs-libraries/database/prisma/subscriptions/pricing": ["./src/lib/postiz-helpers/database/prisma/subscriptions/pricing.ts"],
+      "@gitroom/nestjs-libraries/user/track.enum": ["./src/lib/postiz-helpers/user/track.enum.ts"],
+      "@gitroom/frontend/components/*": ["./src/components/sellerwix/postiz/*"],
+      "@gitroom/react/helpers/*": ["./src/components/sellerwix/postiz/ui/helpers/*"],
+      "@gitroom/react/form/*": ["./src/components/ui/*"],
+      "@gitroom/react/translation/*": ["./src/components/sellerwix/postiz/ui/translation/*"],
+      "@gitroom/react/toaster/*": ["./src/components/sellerwix/postiz/ui/toaster/*"],
+      "@gitroom/helpers/utils/custom.fetch": ["./src/lib/postiz-helpers/utils/custom.fetch.ts"],
+      "@gitroom/helpers/utils/use.fire.events": ["./src/lib/postiz-helpers/utils/use.fire.events.ts"],
+      "@/utils/*": ["./src/utils/*"]
+    },
+    "types": ["chrome"]
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "src/types/chrome.d.ts"
+  ],
+  "exclude": ["node_modules"]
+}

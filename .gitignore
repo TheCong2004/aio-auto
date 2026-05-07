@@ -1,0 +1,67 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/junit.xml
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production build
+/build/
+/dist/
+
+# build tools (Vercel, Turbo, OpenNext)
+.vercel/
+.turbo/
+.open-next/
+.opennext/
+
+# caches
+.eslintcache
+.stylelintcache
+.prettiercache
+.tsbuildinfo
+.pnpm-store/
+
+# environment variables (Bảo mật)
+.env*
+!*.env.example
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & System files
+**/.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# IDEs & Editor configurations
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.cursorignore
+.cursor/rules/file-structure.mdc
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# asdf version management
+.tool-versions

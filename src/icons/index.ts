@@ -1,0 +1,9 @@
+// Export icons from lucide-react with custom names
+export { ChevronDown as ChevronDownIcon } from "lucide-react";
+export { ChevronLeft as ChevronLeftIcon } from "lucide-react";
+export { Eye as EyeIcon } from "lucide-react";
+export { EyeOff as EyeCloseIcon } from "lucide-react";
+export { MoreHorizontal as HorizontaLDots } from "lucide-react";
+export { Calendar as CalenderIcon } from "lucide-react";
+export { Clock as TimeIcon } from "lucide-react";
+export { Mail as EnvelopeIcon } from "lucide-react";

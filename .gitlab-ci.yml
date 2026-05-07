@@ -1,0 +1,45 @@
+image: node:20
+
+stages:
+  - build
+  - lint
+  - deploy
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+cache:
+  paths:
+    - .npm/
+    - node_modules/
+
+build:
+  stage: build
+  script:
+    - npm ci --legacy-peer-deps
+    - npx @opennextjs/cloudflare build
+  artifacts:
+    paths:
+      - .opennext/
+    expire_in: 30 mins
+
+lint:
+  stage: lint
+  script:
+    - npm ci --legacy-peer-deps
+    - npm run lint
+  allow_failure: true
+
+deploy:
+  stage: deploy
+  dependencies:
+    - build
+  script:
+    - npm ci --legacy-peer-deps
+    - npx @opennextjs/cloudflare build
+    - npx wrangler deploy --config wrangler.toml
+  environment:
+    name: production
+    url: https://selerwin.pages.dev
+  only:
+    - main

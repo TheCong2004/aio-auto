@@ -1,0 +1,22 @@
+name = "selerwin"
+account_id = "757482941733b363de1e0f277c6f05f4"
+main = ".open-next/worker.js" 
+compatibility_date = "2026-01-04"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[vars]
+NEXTJS_ENV = "production"
+
+[observability]
+enabled = true
+
+# THÊM ĐOẠN NÀY: Ép Wrangler build theo định dạng ESM
+[build]
+command = "npm run build:cf"
+minify = true
+[build.upload]
+format = "modules"

@@ -1,0 +1,175 @@
+{
+  "common": {
+    "buttons": {
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "close": "Đóng",
+      "delete": "Xóa",
+      "create": "Tạo",
+      "back": "Quay lại",
+      "retry": "Thử lại",
+      "download": "Tải xuống",
+      "confirm": "Xác nhận",
+      "apply": "Áp dụng",
+      "reset": "Đặt lại",
+      "add": "Thêm",
+      "edit": "Chỉnh sửa",
+      "copy": "Sao chép",
+      "clear": "Xóa",
+      "search": "Tìm",
+      "select": "Chọn",
+      "grant": "Cấp quyền",
+      "start": "Bắt đầu",
+      "stop": "Dừng",
+      "enable": "Bật",
+      "disable": "Tắt",
+      "import": "Nhập",
+      "export": "Xuất",
+      "refresh": "Làm mới",
+      "loading": "Đang tải...",
+      "saveSettings": "Lưu cài đặt",
+      "moreInfo": "Thông tin thêm",
+      "downloading": "Đang tải...",
+      "minimize": "Thu nhỏ"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động",
+      "running": "Đang chạy",
+      "stopped": "Đã dừng",
+      "enabled": "Đã bật",
+      "disabled": "Đã tắt",
+      "granted": "Đã cấp",
+      "notGranted": "Chưa cấp",
+      "connected": "Đã kết nối",
+      "disconnected": "Mất kết nối",
+      "synced": "Đã đồng bộ",
+      "syncing": "Đang đồng bộ",
+      "pending": "Đang chờ",
+      "error": "Lỗi"
+    },
+    "labels": {
+      "name": "Tên",
+      "type": "Loại",
+      "status": "Trạng thái",
+      "actions": "Hành động",
+      "description": "Mô tả",
+      "none": "Không có",
+      "default": "Mặc định",
+      "custom": "Tùy chỉnh",
+      "optional": "Tùy chọn",
+      "required": "Bắt buộc",
+      "unknownProfile": "Không rõ",
+      "mode": "Chế độ",
+      "never": "Không bao giờ"
+    },
+    "time": {
+      "days": "ngày",
+      "hours": "giờ",
+      "minutes": "phút",
+      "seconds": "giây",
+      "remaining": "còn lại"
+    },
+    "aria": {
+      "selectAll": "Chọn tất cả",
+      "selectRow": "Chọn hàng",
+      "selectProfile": "Chọn hồ sơ",
+      "copy": "Sao chép vào clipboard",
+      "copied": "Đã sao chép",
+      "showToken": "Hiện token",
+      "hideToken": "Ẩn token"
+    },
+    "keys": {
+      "escape": "Thoát"
+    },
+    "errors": {
+      "unknown": "Đã xảy ra lỗi không xác định"
+    },
+    "window": {
+      "minimize": "Thu nhỏ"
+    },
+    "commandPalette": {
+      "title": "Bảng lệnh",
+      "description": "Tìm kiếm lệnh để chạy..."
+    },
+    "noResults": "Không tìm thấy kết quả.",
+    "srOnly": {
+      "copy": "Sao chép",
+      "copied": "Đã sao chép"
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "appearance": {
+      "title": "Giao diện",
+      "theme": "Chủ đề",
+      "themeDescription": "Chọn chủ đề ưa thích hoặc theo cài đặt hệ thống.",
+      "themePreset": "Mẫu chủ đề",
+      "customColors": "Màu tùy chỉnh",
+      "selectTheme": "Chọn chủ đề",
+      "selectThemePreset": "Chọn mẫu chủ đề",
+      "yourOwn": "Tùy chỉnh",
+      "light": "Sáng",
+      "dark": "Tối",
+      "system": "Hệ thống"
+    },
+    "language": {
+      "title": "Ngôn ngữ",
+      "description": "Chọn ngôn ngữ giao diện ứng dụng.",
+      "systemDefault": "Mặc định hệ thống",
+      "selectLanguage": "Chọn ngôn ngữ",
+      "interface": "Ngôn ngữ giao diện"
+    },
+    "defaultBrowser": {
+      "title": "Trình duyệt mặc định",
+      "setAsDefault": "Đặt làm trình duyệt mặc định",
+      "alreadyDefault": "Đã là trình duyệt mặc định",
+      "description": "Khi đặt làm mặc định, Donut Browser sẽ xử lý các liên kết web và cho phép bạn chọn hồ sơ để mở."
+    },
+    "permissions": {
+      "title": "Quyền hệ thống",
+      "loading": "Đang tải quyền...",
+      "description": "Các quyền này cho phép trình duyệt mở từ Donut Browser truy cập tài nguyên hệ thống.",
+      "microphone": "Micro",
+      "microphoneDescription": "Truy cập micro cho trình duyệt",
+      "camera": "Camera",
+      "cameraDescription": "Truy cập camera cho trình duyệt",
+      "accessRequested": "Yêu cầu quyền {{permission}}"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Tìm hồ sơ...",
+    "clearSearch": "Xóa tìm kiếm",
+    "moreActions": "Thêm hành động",
+    "createProfile": "Tạo hồ sơ mới",
+    "menu": {
+      "settings": "Cài đặt",
+      "proxies": "Proxy & VPN",
+      "groups": "Nhóm",
+      "syncService": "Tài khoản",
+      "integrations": "Tích hợp",
+      "importProfile": "Nhập hồ sơ",
+      "extensions": "Tiện ích mở rộng"
+    }
+  },
+  "profiles": {
+    "title": "Hồ sơ",
+    "empty": "Chưa có hồ sơ",
+    "emptyDescription": "Tạo hồ sơ trình duyệt đầu tiên để bắt đầu.",
+    "createFirst": "Tạo hồ sơ",
+    "noResults": "Không tìm thấy hồ sơ",
+    "noResultsDescription": "Không có hồ sơ phù hợp với tìm kiếm.",
+    "table": {
+      "name": "Tên",
+      "browser": "Trình duyệt",
+      "status": "Trạng thái",
+      "actions": "Hành động",
+      "note": "Ghi chú",
+      "group": "Nhóm",
+      "proxy": "Proxy / VPN",
+      "lastLaunch": "Lần mở cuối",
+      "empty": "Không tìm thấy hồ sơ.",
+      "notSelected": "Chưa chọn"
+    }
+  }
+}
