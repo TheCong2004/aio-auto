@@ -7,6 +7,7 @@ const WS_URL = `ws://127.0.0.1:${API_PORT}/ws/events`;
 let apiToken: string | null = null;
 
 export function setApiToken(token: string) {
+  console.log("[api] Setting API token:", token.substring(0, 5) + "...");
   apiToken = token;
 }
 
@@ -24,6 +25,10 @@ const commandMap: Record<string, { method: string; path: string }> = {
   "delete_profile": { method: "DELETE", path: "/profiles/:id" },
   "get_app_settings": { method: "GET", path: "/settings" },
   "save_app_settings": { method: "POST", path: "/settings" },
+  "get_stored_proxies": { method: "GET", path: "/proxies" },
+  "get_commercial_trial_status": { method: "GET", path: "/trial/status" },
+  "has_acknowledged_trial_expiration": { method: "GET", path: "/trial/acknowledged" },
+  "get_version_update_status": { method: "GET", path: "/updates/status" },
   "list_proxies": { method: "GET", path: "/proxies" },
   "create_proxy": { method: "POST", path: "/proxies" },
   "update_proxy": { method: "PUT", path: "/proxies/:id" },
@@ -38,8 +43,16 @@ const commandMap: Record<string, { method: string; path: string }> = {
   "get_downloaded_browser_versions": { method: "GET", path: "/browsers/:browser/downloaded-versions" },
   "is_browser_supported_on_platform": { method: "GET", path: "/browsers/:browser/is-supported" },
   "download_browser": { method: "POST", path: "/browsers/download" },
+  "cancel_download": { method: "POST", path: "/browsers/cancel" },
   "accept_wayfern_terms": { method: "POST", path: "/terms/accept" },
   "is_wayfern_terms_accepted": { method: "GET", path: "/terms/check" },
+  "check_wayfern_terms_accepted": { method: "GET", path: "/terms/check" },
+  "check_wayfern_downloaded": { method: "GET", path: "/terms/downloaded" },
+  "should_show_launch_on_login_prompt": { method: "GET", path: "/settings/launch-on-login-prompt" },
+  "get_table_sorting_settings": { method: "GET", path: "/settings/table-sorting" },
+  "save_table_sorting_settings": { method: "POST", path: "/settings/table-sorting" },
+  "get_system_language": { method: "GET", path: "/system/language" },
+  "get_system_info": { method: "GET", path: "/system/info" },
 };
 
 export async function invoke<T>(command: string, args: any = {}): Promise<T> {
@@ -57,9 +70,9 @@ export async function invoke<T>(command: string, args: any = {}): Promise<T> {
   // Handle path parameters like :id or :browser
   // Handle path parameters like :id, :browser, :version
   const pathParams: Record<string, string> = {
-    ":id": args.id || args.profileId,
-    ":browser": args.browserStr || args.browser,
-    ":version": args.version || args.browserVersion
+    ":id": args.id || args.profileId || (args.profile && typeof args.profile === 'object' ? args.profile.id : undefined),
+    ":browser": args.browserStr || args.browser || (args.profile && typeof args.profile === 'object' ? args.profile.browser : undefined),
+    ":version": args.version || args.browserVersion || (args.profile && typeof args.profile === 'object' ? args.profile.version : undefined)
   };
 
   Object.entries(pathParams).forEach(([param, value]) => {
@@ -69,6 +82,7 @@ export async function invoke<T>(command: string, args: any = {}): Promise<T> {
   });
 
   const url = `${API_BASE}${path}${mapping.method === "GET" && Object.keys(args).length > 0 && !path.includes(":") ? "?" + new URLSearchParams(args).toString() : ""}`;
+  console.log(`[api] Invoking ${command} on ${url} (Token: ${!!apiToken})`);
   const options: RequestInit = {
     method: mapping.method,
     headers: {
@@ -88,7 +102,17 @@ export async function invoke<T>(command: string, args: any = {}): Promise<T> {
     throw new Error(`API Error (${response.status}): ${errorText}`);
   }
 
-  return response.json() as Promise<T>;
+  const data = await response.json();
+  
+  // Automatically capture API token when settings are loaded
+  if (command === "get_app_settings") {
+    console.log("[api] Settings loaded. Token in response:", !!(data as any).api_token);
+    if ((data as any).api_token) {
+      setApiToken((data as any).api_token);
+    }
+  }
+
+  return data as T;
 }
 
 /**
